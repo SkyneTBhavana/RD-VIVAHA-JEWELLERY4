@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>RD VIVAHA JEWELLERY | Contact Us | Get in Touch</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #070504;
+      font-family: 'Inter', sans-serif;
+      color: #ece3d0;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .logo, .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    :root {
+      --gold-subtle: #C9A03D;
+      --gold-mid: #D4AF37;
+      --gold-light: #F2E0B0;
+      --gold-dark: #9E7926;
+      --black-bg: #070504;
+      --black-light: #0f0c09;
+    }
+
+    ::-webkit-scrollbar { width: 6px; background: #0f0d0a; }
+    ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 4px; }
+
+    /* ====== STICKY HEADER with SCANNING ANIMATION ====== */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(7, 5, 4, 0.95);
+      backdrop-filter: blur(12px);
+      padding: 0.8rem 5%;
+      transition: all 0.3s ease;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 30%;
+      width: 40%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, #ffeb3b 35%, #ffffff 50%, #ffeb3b 65%, transparent 100%);
+      box-shadow: 0 0 6px #ffeb3b;
+      animation: scanMove 2.4s linear infinite;
+      z-index: 999;
+    }
+    
+    @keyframes scanMove {
+      0%   { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    
+    .header.scrolled { padding: 0.5rem 5%; background: rgba(7, 5, 4, 0.98); }
+    
+    .header__navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+    
+    .header__logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .logo-img {
+      height: 40px;
+      width: auto;
+    }
+    .logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #EAD6A8, #C9A03D);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      white-space: nowrap;
+    }
+    
+    .header__menus {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .header__menus a {
+      color: #e2d8c2;
+      text-decoration: none;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .header__menus a:hover, .header__menus a.active { color: var(--gold-mid); text-shadow: 0 0 4px rgba(212,175,55,0.5); }
+    
+    /* Header Icons - REMOVED */
+    .header__icons {
+      display: none !important;
+    }
+
+    /* Shop Modal */
+    .shop-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(8px);
+      z-index: 3000;
+      justify-content: center;
+      align-items: center;
+    }
+    .shop-modal.active {
+      display: flex;
+    }
+    .modal-card {
+      background: #0f0c09;
+      border: 1px solid var(--gold-mid);
+      border-radius: 28px;
+      max-width: 480px;
+      width: 90%;
+      padding: 2rem 1.8rem;
+      text-align: center;
+      box-shadow: 0 25px 45px rgba(0,0,0,0.6);
+      animation: fadeInUp 0.3s ease;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .modal-card i.fa-gem {
+      font-size: 3rem;
+      color: var(--gold-mid);
+      margin-bottom: 1rem;
+    }
+    .modal-card h3 {
+      font-size: 1.8rem;
+      font-family: 'Cormorant Garamond';
+      color: var(--gold-light);
+      margin-bottom: 0.5rem;
+    }
+    .modal-card p {
+      color: #bcb09b;
+      margin-bottom: 1.8rem;
+      font-size: 0.95rem;
+    }
+    .store-row {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .modal-store-btn {
+      background: #1c1814;
+      border: 1px solid var(--gold-subtle);
+      padding: 12px 24px;
+      border-radius: 50px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gold-light);
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+      text-decoration: none;
+    }
+    .modal-store-btn i {
+      font-size: 1.5rem;
+    }
+    .modal-store-btn:hover {
+      background: var(--gold-mid);
+      color: #070504;
+      border-color: var(--gold-mid);
+    }
+    .close-modal {
+      background: none;
+      border: none;
+      color: #8f8468;
+      margin-top: 1rem;
+      cursor: pointer;
+      font-size: 0.85rem;
+      text-decoration: underline;
+    }
+
+    /* Contact Page Hero */
+    .contact-hero {
+      background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=1600&h=400&fit=crop') no-repeat center center/cover;
+      background-size: cover;
+      padding: 4rem 5%;
+      text-align: center;
+    }
+    .contact-hero h1 {
+      font-size: 3.5rem;
+      color: var(--gold-light);
+      letter-spacing: 3px;
+    }
+    .contact-hero p {
+      font-size: 1.1rem;
+      color: #d4cdb5;
+      margin-top: 0.5rem;
+    }
+
+    /* Contact Section - Single Column (Only Visit Our Store Card) */
+    .contact-section {
+      padding: 5rem 5%;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    /* Visit Our Store Card */
+    .contact-info-card {
+      background: #0f0c09;
+      border: 1px solid rgba(212,175,55,0.3);
+      border-radius: 24px;
+      padding: 2.5rem;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .contact-info-card:hover {
+      border-color: var(--gold-mid);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    }
+    .info-title {
+      font-size: 2rem;
+      color: var(--gold-light);
+      margin-bottom: 1.5rem;
+      font-family: 'Cormorant Garamond', serif;
+      text-align: center;
+    }
+    .info-details {
+      margin-bottom: 2rem;
+    }
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+      color: #bcb09b;
+    }
+    .info-item i {
+      width: 35px;
+      height: 35px;
+      background: rgba(212,175,55,0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-mid);
+      font-size: 1rem;
+    }
+    .info-item span {
+      flex: 1;
+      font-size: 0.95rem;
+    }
+    .map-container {
+      width: 100%;
+      height: 300px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(212,175,55,0.3);
+      margin-top: 1rem;
+    }
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .social-links-contact {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      justify-content: center;
+    }
+    .social-links-contact a {
+      width: 40px;
+      height: 40px;
+      background: rgba(212,175,55,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-mid);
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+    .social-links-contact a:hover {
+      background: var(--gold-mid);
+      color: #070504;
+      transform: translateY(-3px);
+    }
+
+    /* Footer */
+    footer {
+      background: #050302;
+      padding: 2rem 5%;
+      border-top: 1px solid rgba(212,175,55,0.25);
+    }
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a { color: #bcb09b; text-decoration: none; font-size: 0.9rem; cursor: pointer; }
+    .footer-copyright { color: #bcb09b; font-size: 0.85rem; }
+    .social-icons { display: flex; gap: 1rem; }
+    .social-icons a { color: #bcb09b; font-size: 1.2rem; transition: 0.2s; }
+    .social-icons a:hover { color: var(--gold-mid); }
+
+    .toast-msg {
+      position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+      background: #1a1612; color: var(--gold-mid); padding: 12px 24px;
+      border-radius: 40px; border: 1px solid var(--gold-mid); z-index: 3500;
+      opacity: 0; transition: 0.3s; pointer-events: none;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+    .toast-msg.show { opacity: 1; bottom: 50px; }
+
+    /* Mobile Menu */
+    .navbar-toggler { display: none; background: none; border: none; cursor: pointer; }
+    .navbar-toggler-icon { display: flex; flex-direction: column; gap: 5px; }
+    .navbar-toggler-icon span { width: 25px; height: 2px; background: var(--gold-light); }
+    .menu-sidebar {
+      position: fixed;
+      top: 0;
+      left: -100%;
+      width: 80%;
+      max-width: 320px;
+      height: 100%;
+      background: #0a0805;
+      z-index: 2000;
+      transition: 0.4s ease;
+      padding: 2rem;
+      border-right: 1px solid rgba(212,175,55,0.4);
+    }
+    .menu-sidebar.open { left: 0; }
+    .close-menu { position: absolute; top: 1rem; right: 1rem; font-size: 1.5rem; cursor: pointer; color: var(--gold-mid); }
+    .navbar-sidebar { list-style: none; margin-top: 3rem; }
+    .navbar-sidebar li { margin-bottom: 1.5rem; }
+    .navbar-sidebar a { color: var(--gold-light); text-decoration: none; font-size: 1.3rem; font-family: 'Cormorant Garamond'; cursor: pointer; }
+
+    /* ========== MOBILE VIEW OVERRIDES ========== */
+    @media (max-width: 800px) {
+      .header__menus { display: none; }
+      .navbar-toggler { display: block; }
+      
+      /* Mobile header: LEFT logo | CENTER name | RIGHT menu button */
+      .header__navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        gap: 0;
+        position: relative;
+      }
+      
+      /* Logo container - stays on left */
+      .header__logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        flex-shrink: 0;
+        position: static;
+        transform: none;
+        margin-top: -15px;
+      }
+      
+      /* LOGO SIZE */
+      .logo-img {
+        display: block !important;
+        height: 55px !important;
+        width: auto;
+      }
+      
+      /* NAME TEXT SIZE - INCREASED EVEN MORE */
+      .logo-text {
+        font-size: 2.8rem !important;
+        background: linear-gradient(135deg, #EAD6A8, #C9A03D);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        white-space: nowrap !important;
+        overflow: visible !important;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        margin: 0;
+        font-weight: 700;
+        letter-spacing: 1px;
+      }
+      
+      /* Menu button - stays on right */
+      .navbar-toggler {
+        display: block;
+        order: 2;
+        z-index: 10;
+        background: none;
+        border: none;
+        cursor: pointer;
+        position: static;
+        flex-shrink: 0;
+      }
+      
+      /* Menu button icon larger */
+      .navbar-toggler-icon span {
+        width: 30px;
+        height: 3px;
+        background: var(--gold-light);
+      }
+      
+      /* Responsive sizes */
+      @media (max-width: 700px) {
+        .logo-text { font-size: 2.5rem !important; }
+        .logo-img { height: 50px !important; }
+        .header__logo { margin-top: -12px; }
+      }
+      
+      @media (max-width: 600px) {
+        .logo-text { font-size: 2.2rem !important; }
+        .logo-img { height: 45px !important; }
+        .navbar-toggler-icon span { width: 28px; height: 3px; }
+        .header__logo { margin-top: -10px; }
+      }
+      
+      @media (max-width: 500px) {
+        .logo-text { font-size: 1.9rem !important; }
+        .logo-img { height: 40px !important; }
+        .header__logo { margin-top: -8px; }
+      }
+      
+      @media (max-width: 400px) {
+        .logo-text { font-size: 1.7rem !important; }
+        .logo-img { height: 36px !important; }
+        .navbar-toggler-icon span { width: 25px; height: 2.5px; }
+        .header__logo { margin-top: -6px; }
+      }
+      
+      .header::after {
+        left: 20%;
+        width: 60%;
+      }
+      
+      .contact-hero h1 { font-size: 2rem; }
+      .contact-section { padding: 3rem 4%; }
+      .contact-info-card { padding: 1.8rem; }
+      .info-title { font-size: 1.5rem; }
+      .map-container { height: 220px; }
+      .info-item span { font-size: 0.85rem; }
+    }
+    
+    /* Small devices */
+    @media (max-width: 550px) {
+      .logo-text { font-size: 1.7rem !important; }
+      .contact-info-card { padding: 1.5rem; }
+      .toast-msg { white-space: nowrap; font-size: 0.75rem; padding: 8px 16px; }
+      .info-title { font-size: 1.3rem; }
+      .map-container { height: 200px; }
+    }
+    
+    /* Extra small devices */
+    @media (max-width: 400px) {
+      .logo-text { font-size: 1.5rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- STICKY HEADER - With Navigation Links (No Search/Cart Icons) -->
+<header class="header">
+  <div class="header__navbar">
+    <button class="navbar-toggler" id="mobileMenuBtn">
+      <div class="navbar-toggler-icon">
+        <span></span><span></span><span></span>
+      </div>
+    </button>
+    <a href="index.html" class="header__logo">
+      <img src="https://rdcollege.in/images/rd.png" alt="RD Logo" class="logo-img" onerror="this.style.display='none'">
+      <span class="logo-text">RD VIVAHA JEWELLERY</span>
+    </a>
+    <ul class="header__menus">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="About us.html">About Us</a></li>
+      <li><a id="shopMenuLink" style="cursor:pointer;">Shop</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- Mobile Sidebar Menu -->
+<div class="menu-sidebar" id="mobileSidebar">
+  <div class="close-menu" id="closeSidebar"><i class="fas fa-times"></i></div>
+  <ul class="navbar-sidebar">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="About us.html">About Us</a></li>
+    <li><a id="mobileShopLink" style="cursor:pointer;">Shop</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</div>
+
+<!-- SHOP MODAL CARD -->
+<div id="shopModal" class="shop-modal">
+  <div class="modal-card">
+    <i class="fas fa-gem"></i>
+    <h3>RD VIVAHA CHIT APP</h3>
+    <p>To explore our exclusive jewellery collections & savings, download the app</p>
+    <div class="store-row">
+      <div id="modalPlayBtn" class="modal-store-btn"><i class="fab fa-google-play"></i> Play Store</div>
+      <div id="modalAppBtn" class="modal-store-btn"><i class="fab fa-apple"></i> App Store</div>
+    </div>
+    <button class="close-modal" id="closeModalBtn">Close</button>
+  </div>
+</div>
+
+<!-- Contact Hero -->
+<section class="contact-hero" data-aos="fade-in">
+  <h1>Contact Us</h1>
+  <p>We're here to assist you with any inquiries</p>
+</section>
+
+<!-- Contact Section - Only Visit Our Store Card -->
+<section class="contact-section" data-aos="fade-up">
+  <div class="contact-info-card" data-aos="fade-left">
+    <h2 class="info-title">Visit Our Store</h2>
+    <div class="info-details">
+      <div class="info-item">
+        <i class="fas fa-map-marker-alt"></i>
+        <span>RD Vivahia Jewellery, 123 Luxury Avenue, Mumbai - 400001, India</span>
+      </div>
+      <div class="info-item">
+        <i class="fas fa-phone-alt"></i>
+        <span>+91 22 1234 5678</span>
+      </div>
+      <div class="info-item">
+        <i class="fas fa-envelope"></i>
+        <span>hello@rdvivahia.com</span>
+      </div>
+      <div class="info-item">
+        <i class="fas fa-clock"></i>
+        <span>Mon - Sat: 10:00 AM - 8:00 PM | Sun: Closed</span>
+      </div>
+    </div>
+    <div class="map-container">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.536205288467!2d72.831279!3d19.075984!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c6e2e9c0b5c1%3A0x1e2c8f8b3e6a4d5e!2sMumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <div class="social-links-contact">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-pinterest"></i></a>
+      <a href="#"><i class="fab fa-whatsapp"></i></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-container">
+    <div class="footer-links"><a href="index.html">Home</a><a href="collections.html">Collections</a><a id="footerShopLink" style="cursor:pointer;">Shop</a><a href="contact.html">Contact</a></div>
+    <div class="footer-copyright">© 2026 RD VIVAHA JEWELLERY — Eternal Craftsmanship</div>
+    <div class="social-icons"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-pinterest"></i></a></div>
+  </div>
+</footer>
+
+<div id="toastMsg" class="toast-msg">✨ Welcome to RD Vivahia Jewellery</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 800, once: true });
+  window.addEventListener('scroll', () => document.querySelector('.header').classList.toggle('scrolled', window.scrollY > 50));
+
+  // Toast function
+  function showToast(msg) {
+    let toast = document.getElementById('toastMsg');
+    toast.innerText = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 1800);
+  }
+  
+  // Redirect functions for app stores (dummy links)
+  function redirectToPlayStore() { 
+    window.open('https://play.google.com/store/search?q=RD+Vivaha+Chit&c=apps', '_blank'); 
+    showToast('📲 Redirecting to Play Store - Download RD VIVAHA CHIT APP'); 
+  }
+  function redirectToAppStore() { 
+    window.open('https://apps.apple.com/us/app/rd-vivaha-chit/id666666666', '_blank'); 
+    showToast('📲 Redirecting to App Store - Download RD VIVAHA CHIT APP'); 
+  }
+  
+  // Shop Modal functionality
+  const modal = document.getElementById('shopModal');
+  const shopLinks = document.querySelectorAll('#shopMenuLink, #mobileShopLink, #footerShopLink');
+  const closeModalBtn = document.getElementById('closeModalBtn');
+  function openModal() { modal.classList.add('active'); }
+  function closeModal() { modal.classList.remove('active'); }
+  shopLinks.forEach(link => link.addEventListener('click', (e) => { e.preventDefault(); openModal(); }));
+  closeModalBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if(e.target === modal) closeModal(); });
+  
+  // Modal store buttons
+  document.getElementById('modalPlayBtn')?.addEventListener('click', redirectToPlayStore);
+  document.getElementById('modalAppBtn')?.addEventListener('click', redirectToAppStore);
+  
+  // Mobile Menu
+  const mobileBtn = document.getElementById('mobileMenuBtn');
+  const sidebar = document.getElementById('mobileSidebar');
+  const closeSide = document.getElementById('closeSidebar');
+  if(mobileBtn) mobileBtn.addEventListener('click', () => sidebar.classList.add('open'));
+  if(closeSide) closeSide.addEventListener('click', () => sidebar.classList.remove('open'));
+  document.querySelectorAll('.navbar-sidebar a').forEach(l => l.addEventListener('click', () => sidebar.classList.remove('open')));
+</script>
+</body>
+</html>
